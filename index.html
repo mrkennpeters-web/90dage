@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a1208">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="90 Dage">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>90 Dage · 20 Kg · Sommer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --sand: #f5efe6;
+    --warm: #e8ddd0;
+    --amber: #c8873a;
+    --deep: #1a1208;
+    --mid: #4a3520;
+    --light: #7a6048;
+    --green: #4a7c59;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--sand);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+  }
+
+  header {
+    background: var(--deep);
+    color: var(--sand);
+    padding: env(safe-area-inset-top, 0) 0 0;
+  }
+
+  .header-inner {
+    padding: 2.2rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(200,135,58,0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .countdown {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 18vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--amber);
+    letter-spacing: -3px;
+  }
+
+  .countdown span { color: var(--sand); font-size: 0.35em; vertical-align: middle; margin-left: 0.15em; letter-spacing: 0; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3.5vw, 1.8rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    margin-top: 0.4rem;
+    opacity: 0.82;
+  }
+
+  .sub {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    background: var(--warm);
+    border-bottom: 2px solid var(--amber);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  nav::-webkit-scrollbar { display: none; }
+
+  nav button {
+    background: none;
+    border: none;
+    padding: 0.85rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--light);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+
+  nav button.active { color: var(--amber); border-bottom-color: var(--amber); }
+
+  .tab { display: none; padding: 1.8rem 1.2rem 5rem; max-width: 860px; margin: 0 auto; }
+  .tab.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .section-intro {
+    color: var(--light);
+    font-size: 0.9rem;
+    margin-bottom: 1.8rem;
+    line-height: 1.65;
+    border-left: 3px solid var(--amber);
+    padding-left: 0.9rem;
+  }
+
+  /* Phase cards */
+  .phase-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+
+  @media (min-width: 600px) { .phase-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .phase-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.3rem;
+    border-top: 4px solid var(--amber);
+    box-shadow: 0 2px 10px rgba(26,18,8,0.07);
+  }
+
+  .phase-card:nth-child(2) { border-top-color: var(--green); }
+  .phase-card:nth-child(3) { border-top-color: var(--mid); }
+
+  .phase-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
+
+  .phase-card:nth-child(2) .phase-label { color: var(--green); }
+  .phase-card:nth-child(3) .phase-label { color: var(--mid); }
+
+  .phase-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.75rem; }
+
+  .phase-card ul { list-style: none; }
+  .phase-card ul li {
+    padding: 0.3rem 0;
+    font-size: 0.85rem;
+    color: var(--mid);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    border-bottom: 1px solid #f0e8de;
+    line-height: 1.4;
+  }
+
+  .phase-card ul li:last-child { border-bottom: none; }
+  .phase-card ul li::before { content: '›'; color: var(--amber); font-size: 1rem; flex-shrink: 0; }
+
+  .big-rule {
+    background: var(--deep);
+    color: var(--sand);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .big-rule h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--amber); margin-bottom: 0.6rem; }
+  .big-rule p { font-size: 0.88rem; line-height: 1.7; color: #c8b89a; }
+  .big-rule strong { color: var(--sand); }
+
+  /* Workout */
+  .workout-day {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 0.7rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(26,18,8,0.06);
+  }
+
+  .workout-header {
+    display: flex;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    gap: 0.75rem;
+    user-select: none;
+  }
+
+  .day-badge {
+    background: var(--amber);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .rest-badge { background: var(--green); }
+
+  .workout-header h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; flex: 1; }
+  .workout-header .duration { font-size: 0.75rem; color: var(--light); white-space: nowrap; }
+  .workout-header .arrow { font-size: 0.8rem; color: var(--light); transition: transform 0.2s; }
+  .workout-header.open .arrow { transform: rotate(180deg); }
+
+  .workout-body { display: none; padding: 0 1rem 1rem; border-top: 1px solid var(--warm); }
+  .workout-body.open { display: block; }
+
+  .exercise {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f5ede2;
+    align-items: center;
+    font-size: 0.84rem;
+  }
+
+  .exercise:last-child { border-bottom: none; }
+  .exercise .name { color: var(--deep); font-weight: 500; }
+  .exercise .sets { color: var(--amber); font-weight: 500; font-size: 0.78rem; white-space: nowrap; }
+  .exercise .note { grid-column: 1 / -1; color: var(--light); font-size: 0.78rem; font-style: italic; }
+
+  /* Kost */
+  .food-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-bottom: 1.5rem; }
+  @media (min-width: 500px) { .food-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .food-card { background: white; border-radius: 10px; padding: 1.1rem; box-shadow: 0 2px 8px rgba(26,18,8,0.06); }
+  .food-card h4 { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.65rem; font-weight: 500; }
+  .food-card ul { list-style: none; }
+  .food-card ul li { font-size: 0.85rem; color: var(--mid); padding: 0.2rem 0; }
+
+  .calorie-box {
+    background: var(--deep);
+    color: var(--sand);
+    border-radius: 12px;
+    padding: 1.3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .cal-item { text-align: center; }
+  .cal-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--amber); display: block; line-height: 1; }
+  .cal-label { font-size: 0.62rem; color: #a08060; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  .day-plan { background: white; border-radius: 10px; padding: 1.1rem; margin-bottom: 0.8rem; box-shadow: 0 2px 8px rgba(26,18,8,0.06); }
+  .day-plan h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .meal { display: flex; gap: 0.7rem; font-size: 0.84rem; padding: 0.28rem 0; color: var(--mid); line-height: 1.4; }
+  .meal-time { color: var(--amber); font-weight: 500; min-width: 55px; font-size: 0.78rem; flex-shrink: 0; padding-top: 1px; }
+
+  /* Tracker */
+  .tracker-stats { display: flex; gap: 1.5rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--amber); display: block; line-height: 1; }
+  .stat .lbl { font-size: 0.7rem; color: var(--light); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .progress-bar { background: var(--warm); border-radius: 20px; height: 10px; overflow: hidden; margin: 0.8rem 0 1.2rem; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--amber), #e8a855); border-radius: 20px; transition: width 0.5s ease; }
+
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 500px) { .tracker-grid { grid-template-columns: repeat(15, 1fr); } }
+
+  .day-dot {
+    aspect-ratio: 1;
+    border-radius: 5px;
+    background: var(--warm);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    color: white;
+    position: relative;
+  }
+
+  .day-dot:active { transform: scale(0.88); }
+  .day-dot.done { background: var(--amber); border-color: #a06828; }
+  .day-dot.done::after { content: '✓'; }
+  .day-dot.today { border-color: var(--amber); }
+
+  .tip-box {
+    background: #fffbf5;
+    border: 1px solid var(--warm);
+    border-left: 4px solid var(--amber);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin: 0.9rem 0;
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  .tip-box strong { color: var(--deep); }
+
+  /* Install banner */
+  #install-banner {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--deep);
+    color: var(--sand);
+    padding: 1rem 1.2rem;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0));
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 2px solid var(--amber);
+  }
+
+  #install-banner p { font-size: 0.85rem; flex: 1; line-height: 1.4; }
+  #install-banner p strong { color: var(--amber); }
+
+  #install-btn {
+    background: var(--amber);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #dismiss-btn {
+    background: none;
+    border: none;
+    color: var(--light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.2rem;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="countdown">90<span>dage</span></div>
+    <h1>20 kg til sommer — uden løb eller tunge vægte</h1>
+    <p class="sub">Kost · Bevægelse · Strategi</p>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('plan', this)">Plan</button>
+  <button onclick="showTab('traening', this)">Træning</button>
+  <button onclick="showTab('kost', this)">Kost</button>
+  <button onclick="showTab('tracker', this)">Tracker</button>
+  <button onclick="showTab('regler', this)">Regler</button>
+</nav>
+
+<!-- PLAN -->
+<div class="tab active" id="tab-plan">
+  <h2>De 3 faser</h2>
+  <p class="section-intro">20 kg på 90 dage kræver ca. 500–750 kcal underskud om dagen kombineret med daglig bevægelse. Ingen løb, ingen tunge vægte — men kroppen skal røre sig. Planen er opdelt i tre progressive faser.</p>
+
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-label">Fase 1 · Dag 1–30</div>
+      <h3>Reset & Tilpasning</h3>
+      <ul>
+        <li>Skær sukker og forarbejdet mad fra</li>
+        <li>1.600–1.800 kcal dagligt</li>
+        <li>30 min. rask gang minimum</li>
+        <li>Kropsvægtøvelser 3× ugentligt</li>
+        <li>2–3 liter vand dagligt</li>
+        <li>7–8 timers søvn</li>
+        <li>Vej dig mandag morgen</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Fase 2 · Dag 31–60</div>
+      <h3>Acceleration</h3>
+      <ul>
+        <li>1.400–1.600 kcal dagligt</li>
+        <li>45–60 min. gang + bakkeintervaller</li>
+        <li>Kredsløbstræning 4× ugentligt</li>
+        <li>Tilføj cykling eller svømning</li>
+        <li>Intermitterende faste 16:8</li>
+        <li>Max 1× alkohol per uge</li>
+        <li>Ugentlig progress-foto</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-label">Fase 3 · Dag 61–90</div>
+      <h3>Finpudsning</h3>
+      <ul>
+        <li>1.200–1.400 kcal (højprotein)</li>
+        <li>60–75 min. daglig aktivitet</li>
+        <li>HIIT uden impact: cykel, svømning</li>
+        <li>Kredsløb 5× ugentligt</li>
+        <li>Strikt 16:8 eller 18:6 faste</li>
+        <li>Nul alkohol</li>
+        <li>Daglig vejning + graf</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="big-rule">
+    <h3>Kalorieunderskud slår alt</h3>
+    <p>Uden løb og tunge vægte er <strong>kosten dit primære våben</strong>. Du kan ikke træne dig ud af et dårligt kostmønster. Sigt efter <strong>500–700 kcal underskud per dag</strong> — det giver 0,5–0,7 kg per uge. Over 90 dage er 15–20 kg realistisk med konsistens.</p>
+  </div>
+
+  <div class="tip-box">
+    <strong>Realistisk forventning:</strong> De første 1–2 uger taber du hurtigt (vand og glykogen). Herefter er 0,5–1 kg per uge det sunde tempo. Hold kursen — konsistens over 90 dage slår perfektion i 30.
+  </div>
+</div>
+
+<!-- TRÆNING -->
+<div class="tab" id="tab-traening">
+  <h2>Ugentlig træningsplan</h2>
+  <p class="section-intro">Ingen løb, ingen tunge vægte. Planen bruger kropsvægt, gang og lette redskaber. Tryk på en dag for øvelserne.</p>
+
+  <div class="workout-day">
+    <div class="workout-header" onclick="toggleWorkout(this)">
+      <span class="day-badge">Man</span><h4>Full Body Kredsløb</h4>
+      <span class="duration">45–60 min</span><span class="arrow">▾</span>
+    </div>
+    <div class="workout-body">
+      <div class="exercise"><span class="name">Squat (kropsvægt)</span><span class="sets">4 × 15</span></div>
+      <div class="exercise"><span class="name">Armstræk</span><span class="sets">3 × 10–15</span></div>
+      <div class="exercise"><span class="name">Udfaldsskridt</span><span class="sets">3 × 12 pr. ben</span></div>
+      <div class="exercise"><span class="name">Planke</span><span class="sets">3 × 45 sek</span></div>
+      <div class="exercise"><span class="name">Glute bridge</span><span class="sets">4 × 15</span></div>
+      <div class="exercise"><span class="name">Mountain climbers</span><span class="sets">3 × 20</span></div>
+      <div class="exercise"><span class="note">45 sek. pause mellem sæt. Ro og kontrol > hurtigt tempo.</span></div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <div class="workout-header" onclick="toggleWorkout(this)">
+      <span class="day-badge">Tir</span><h4>Rask Gang + Bakkeinterval</h4>
+      <span class="duration">45–60 min</span><span class="arrow">▾</span>
+    </div>
+    <div class="workout-body">
+      <div class="exercise"><span class="name">Opvarmningsgång</span><span class="sets">10 min</span></div>
+      <div class="exercise"><span class="name">Bakke op (hurtigt) + ned (roligt)</span><span class="sets">8–10 gange</span></div>
+      <div class="exercise"><span class="name">Rask gang på fladt</span><span class="sets">20 min</span></div>
+      <div class="exercise"><span class="name">Cool-down + udstrækning</span><span class="sets">10 min</span></div>
+      <div class="exercise"><span class="note">Bakke brænder 60% mere end flad gang. Brug parkeringshus eller trappe hvis ingen bakke.</span></div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <div class="workout-header" onclick="toggleWorkout(this)">
+      <span class="day-badge">Ons</span><h4>Øvre Krop + Core</h4>
+      <span class="duration">40 min</span><span class="arrow">▾</span>
+    </div>
+    <div class="workout-body">
+      <div class="exercise"><span class="name">Armstræk (alle varianter)</span><span class="sets">4 × 10–20</span></div>
+      <div class="exercise"><span class="name">Triceps dips (stol)</span><span class="sets">3 × 12</span></div>
+      <div class="exercise"><span class="name">Omvendt row (bord/lav stang)</span><span class="sets">3 × 10</span></div>
+      <div class="exercise"><span class="name">Bicycle crunches</span><span class="sets">3 × 20</span></div>
+      <div class="exercise"><span class="name">Side planke</span><span class="sets">3 × 30 sek pr. side</span></div>
+      <div class="exercise"><span class="name">Superman</span><span class="sets">3 × 15</span></div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <div class="workout-header" onclick="toggleWorkout(this)">
+      <span class="day-badge rest-badge">Tor</span><h4>Aktiv Restitution</h4>
+      <span class="duration">30–45 min</span><span class="arrow">▾</span>
+    </div>
+    <div class="workout-body">
+      <div class="exercise"><span class="name">Let gang eller cykling</span><span class="sets">30–45 min</span></div>
+      <div class="exercise"><span class="name">Yoga eller udstrækning</span><span class="sets">15–20 min</span></div>
+      <div class="exercise"><span class="note">Aktiv hvile holder fedtforbrændingen i gang. Undgå sofadage.</span></div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <div class="workout-header" onclick="toggleWorkout(this)">
+      <span class="day-badge">Fre</span><h4>Ben & Baller Intensitet</h4>
+      <span class="duration">50 min</span><span class="arrow">▾</span>
+    </div>
+    <div class="workout-body">
+      <div class="exercise"><span class="name">Sumo squat</span><span class="sets">4 × 20</span></div>
+      <div class="exercise"><span class="name">Bulgarian split squat</span><span class="sets">3 × 12 pr. ben</span></div>
+      <div class="exercise"><span class="name">Step-up (trappe/bænk)</span><span class="sets">4 × 15 pr. ben</span></div>
+      <div class="exercise"><span class="name">Wall sit</span><span class="sets">3 × 45 sek</span></div>
+      <div class="exercise"><span class="name">Glute bridge (ét ben)</span><span class="sets">3 × 12 pr. ben</span></div>
+      <div class="exercise"><span class="name">Calf raises</span><span class="sets">4 × 25</span></div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <div class="workout-header" onclick="toggleWorkout(this)">
+      <span class="day-badge">Lør</span><h4>Lang Tur eller Cykling</h4>
+      <span class="duration">60–90 min</span><span class="arrow">▾</span>
+    </div>
+    <div class="workout-body">
+      <div class="exercise"><span class="name">Lang rask gåtur</span><span class="sets">60–90 min</span></div>
+      <div class="exercise"><span class="name">Alternativt: Cykling</span><span class="sets">60 min</span></div>
+      <div class="exercise"><span class="name">Alternativt: Svømning</span><span class="sets">40–60 min</span></div>
+      <div class="exercise"><span class="note">Lørdagen er din lange session — lav intensitet, lang varighed. Ideel fedtforbrænding.</span></div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <div class="workout-header" onclick="toggleWorkout(this)">
+      <span class="day-badge rest-badge">Søn</span><h4>Hvile & Forberedelse</h4>
+      <span class="duration">Valgfrit</span><span class="arrow">▾</span>
+    </div>
+    <div class="workout-body">
+      <div class="exercise"><span class="name">Let gåtur</span><span class="sets">15–30 min</span></div>
+      <div class="exercise"><span class="name">Meal prep til ugen</span><span class="sets">—</span></div>
+      <div class="exercise"><span class="note">Meal prep søndag = din største hemmelighed til vægttab på hverdage.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- KOST -->
+<div class="tab" id="tab-kost">
+  <h2>Kostplan</h2>
+  <p class="section-intro">Højprotein, lavt forarbejdet, kaloriestyret. Tæl kalorier de første 4 uger — til du har øjet for det.</p>
+
+  <div class="calorie-box">
+    <div class="cal-item"><span class="cal-num">1.600</span><span class="cal-label">Fase 1</span></div>
+    <div class="cal-item"><span class="cal-num">1.400</span><span class="cal-label">Fase 2</span></div>
+    <div class="cal-item"><span class="cal-num">1.250</span><span class="cal-label">Fase 3</span></div>
+    <div class="cal-item"><span class="cal-num">150g</span><span class="cal-label">Protein/dag</span></div>
+  </div>
+
+  <div class="food-grid">
+    <div class="food-card">
+      <h4>✅ Spis frit</h4>
+      <ul>
+        <li>Kylling, kalkun, fisk</li>
+        <li>Æg (hele)</li>
+        <li>Alle grøntsager</li>
+        <li>Linser og bønner</li>
+        <li>Skyr, cottage cheese</li>
+        <li>Vand, sort kaffe, te</li>
+        <li>Krydderier, sennep</li>
+      </ul>
+    </div>
+    <div class="food-card">
+      <h4>⚖️ Med måde</h4>
+      <ul>
+        <li>Havregryn, rugbrød</li>
+        <li>Søde kartofler, ris</li>
+        <li>Frugt (max 2/dag)</li>
+        <li>Nødder (1 håndfuld)</li>
+        <li>Olivenolive (1–2 spsk)</li>
+        <li>Magert oksekød</li>
+      </ul>
+    </div>
+    <div class="food-card">
+      <h4>🚫 Undgå</h4>
+      <ul>
+        <li>Sukker og slik</li>
+        <li>Hvidt brød og pasta</li>
+        <li>Sodavand</li>
+        <li>Alkohol</li>
+        <li>Chips, fastfood</li>
+        <li>Juice med sukker</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day-plan">
+    <h4>Eksempel-dag · 1.600 kcal</h4>
+    <div class="meal"><span class="meal-time">08:00</span><span>Skyr (200g) + bær + havregryn (30g) — ca. 350 kcal</span></div>
+    <div class="meal"><span class="meal-time">12:00</span><span>Stor salat + kylling (150g) + 1 spsk. olivenolive — ca. 450 kcal</span></div>
+    <div class="meal"><span class="meal-time">15:30</span><span>2 hårdkogte æg + agurk og gulerødder — ca. 180 kcal</span></div>
+    <div class="meal"><span class="meal-time">18:30</span><span>Laks (150g) + broccoli + søde kartofler (100g) — ca. 500 kcal</span></div>
+    <div class="meal"><span class="meal-time">20:00</span><span>Cottage cheese (150g) + kanel — ca. 120 kcal</span></div>
+  </div>
+
+  <div class="tip-box">
+    <strong>16:8 faste:</strong> Spis kun i et 8-timers vindue (f.eks. 11–19). Vand, sort kaffe og te resten af tiden. Start i fase 2 — det reducerer kalorieindtag naturligt uden at tælle.
+  </div>
+  <div class="tip-box">
+    <strong>Protein er nøglen:</strong> 150g protein om dagen beskytter muskelmasse, holder dig mæt og øger stofskiftet. Prioritér altid protein over kulhydrater.
+  </div>
+</div>
+
+<!-- TRACKER -->
+<div class="tab" id="tab-tracker">
+  <h2>90-dages tracker</h2>
+  <p class="section-intro">Tryk på en dag når du har gennemført den. Dine data gemmes lokalt på telefonen.</p>
+
+  <div class="tracker-stats">
+    <div class="stat"><span class="num" id="done-count">0</span><span class="lbl">Gennemført</span></div>
+    <div class="stat"><span class="num" id="left-count">90</span><span class="lbl">Tilbage</span></div>
+    <div class="stat"><span class="num" id="streak-count">0</span><span class="lbl">Nuværende streak</span></div>
+    <div class="stat"><span class="num" id="pct-count">0%</span><span class="lbl">Fremskridt</span></div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+  <div class="tracker-grid" id="tracker-grid"></div>
+
+  <div class="tip-box">
+    <strong>Bryd ikke kæden.</strong> Når du har markeret dag efter dag, vil du ikke ville bryde mønstret. Det er den simpleste og mest effektive motivationsmetode der findes.
+  </div>
+
+  <button onclick="if(confirm('Nulstil alle dage?')) resetTracker()" style="background:none;border:1px solid var(--warm);color:var(--light);padding:0.5rem 1rem;border-radius:8px;font-family:inherit;font-size:0.8rem;cursor:pointer;margin-top:0.5rem;">Nulstil tracker</button>
+</div>
+
+<!-- REGLER -->
+<div class="tab" id="tab-regler">
+  <h2>De 10 jernregler</h2>
+  <p class="section-intro">Følger du disse, er 20 kg muligt. Bryder du dem konsekvent, er det ikke.</p>
+
+  <div class="big-rule"><h3>1. Vej dig mandag morgen</h3><p>Altid samme tidspunkt, samme tøj (eller ingenting). Skriv det ned. Data er magt.</p></div>
+  <div class="big-rule"><h3>2. 10.000 skridt er minimum</h3><p>Hver eneste dag. <strong>Gang er undervurderet</strong> — det brænder fedt uden at ødelægge appetitreguleringen som løb kan.</p></div>
+  <div class="big-rule"><h3>3. Protein til hvert måltid</h3><p>Ingen kulhydrat-tunge måltider uden protein. Kylling, fisk, æg, skyr, cottage cheese. Det mætter og beskytter muskler.</p></div>
+  <div class="big-rule"><h3>4. Ryd hjemmet for fristelser</h3><p>Du kan ikke spise det, der ikke er der. <strong>Ryd ud i skabene.</strong> Viljestyrke er begrænset — brug den ikke på slik i skabet.</p></div>
+  <div class="big-rule"><h3>5. Meal prep søndag</h3><p>Lav mad til 3–4 dage ad gangen. Er maden klar, spiser du rigtigt. Skal du lave mad når du er sulten, spiser du pizza.</p></div>
+  <div class="big-rule"><h3>6. Ingen flydende kalorier</h3><p>Sodavand, juice, alkohol, specialkaffe — kalorietyve der ikke mætter. Vand, sort kaffe og te er dine venner.</p></div>
+  <div class="big-rule"><h3>7. Sov som et projekt</h3><p>Under 6 timers søvn øger sulthormonet ghrelin markant og sænker mætthedshormonet leptin. <strong>Søvn er vægttab.</strong></p></div>
+  <div class="big-rule"><h3>8. En dårlig dag ødelægger ikke det</h3><p>En dårlig dag følges af en god dag — ikke en dårlig uge. Konsistens over 90 dage slår perfektion i 30.</p></div>
+  <div class="big-rule"><h3>9. Mål mere end vægt</h3><p>Mål talje, hofter og bryst ugentligt. Du kan miste fedt og bevare muskelmasse og se samme vægt — målebåndet lyver ikke.</p></div>
+  <div class="big-rule"><h3>10. Find dit egentlige hvorfor</h3><p><strong>Sommer er et deadline, ikke et hvorfor.</strong> Sundhed, energi, selvtillid, levetid — skriv det ned og læs det når motivationen svigter.</p></div>
+</div>
+
+<!-- Install banner -->
+<div id="install-banner" class="hidden">
+  <p><strong>Installer som app</strong><br>Tilføj til din startskærm og brug offline</p>
+  <button id="install-btn" onclick="installApp()">Installer</button>
+  <button id="dismiss-btn" onclick="dismissInstall()">✕</button>
+</div>
+
+<script>
+  // Tab navigation
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  // Workout toggle
+  function toggleWorkout(header) {
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+    header.classList.toggle('open');
+  }
+
+  // Tracker with localStorage
+  const STORAGE_KEY = '90dage-tracker-v1';
+
+  function loadData() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch(e) { return {}; }
+  }
+
+  function saveData(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  let trackerData = loadData();
+  const grid = document.getElementById('tracker-grid');
+
+  for (let i = 1; i <= 90; i++) {
+    const d = document.createElement('div');
+    d.className = 'day-dot' + (trackerData[i] ? ' done' : '');
+    d.title = 'Dag ' + i;
+    d.setAttribute('data-day', i);
+    d.onclick = () => {
+      trackerData[i] = !trackerData[i];
+      if (trackerData[i]) d.classList.add('done');
+      else d.classList.remove('done');
+      saveData(trackerData);
+      updateStats();
+    };
+    grid.appendChild(d);
+  }
+
+  function calcStreak() {
+    let streak = 0;
+    for (let i = 90; i >= 1; i--) {
+      if (trackerData[i]) streak++;
+      else break;
+    }
+    // also check from day 1 forward for current streak
+    let fwd = 0;
+    for (let i = 1; i <= 90; i++) {
+      if (trackerData[i]) fwd++;
+      else fwd = 0;
+    }
+    return fwd;
+  }
+
+  function updateStats() {
+    const dots = document.querySelectorAll('.day-dot');
+    let done = 0;
+    dots.forEach(d => { if (d.classList.contains('done')) done++; });
+    const pct = Math.round((done / 90) * 100);
+    document.getElementById('done-count').textContent = done;
+    document.getElementById('left-count').textContent = 90 - done;
+    document.getElementById('pct-count').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('streak-count').textContent = calcStreak();
+  }
+
+  function resetTracker() {
+    trackerData = {};
+    saveData(trackerData);
+    document.querySelectorAll('.day-dot').forEach(d => d.classList.remove('done'));
+    updateStats();
+  }
+
+  updateStats();
+
+  // Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // PWA Install
+  let deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!localStorage.getItem('pwa-dismissed')) {
+      document.getElementById('install-banner').classList.remove('hidden');
+    }
+  });
+
+  function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        document.getElementById('install-banner').classList.add('hidden');
+      });
+    }
+  }
+
+  function dismissInstall() {
+    document.getElementById('install-banner').classList.add('hidden');
+    localStorage.setItem('pwa-dismissed', '1');
+  }
+
+  window.addEventListener('appinstalled', () => {
+    document.getElementById('install-banner').classList.add('hidden');
+  });
+</script>
+</body>
+</html>
